@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informatika Kelas X</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="back" href="../index.html">&larr; Semua Kelas</a>
+    <h1>Informatika Kelas X</h1>
+    <p class="tagline">Fondasi Berpikir Komputasional &amp; Algoritma → JavaScript → PHP</p>
+  </header>
+
+  <article id="roadmap"><p class="checklist-note">Memuat roadmap…</p></article>
+
+  <h2>Semester 1 — Fondasi Algoritma &amp; Dasar JavaScript</h2>
+  <div class="grid" id="sem1"></div>
+
+  <h2>Semester 2 — JavaScript Lanjutan &amp; Pengenalan PHP</h2>
+  <div class="grid" id="sem2"></div>
+</div>
+
+<script>
+  const sem1 = [
+    ["1", "Apa itu Algoritma? Pengantar Berpikir Komputasional", "semester-1/modul-01-apa-itu-algoritma.md"],
+    ["2", "Pseudocode & Flowchart", "semester-1/modul-02-pseudocode-flowchart.md"],
+    ["3", "Struktur Algoritma Sekuensial", "semester-1/modul-03-struktur-sekuensial.md"],
+    ["4", "Struktur Algoritma Percabangan", "semester-1/modul-04-struktur-percabangan.md"],
+    ["5", "Struktur Algoritma Perulangan", "semester-1/modul-05-struktur-perulangan.md"],
+    ["6", "Proyek Mini 1 — Algoritma", "semester-1/modul-06-proyek-mini-1-algoritma.md"],
+    ["7", "Pengenalan JavaScript", "semester-1/modul-07-pengenalan-javascript.md"],
+    ["8", "Variabel & Tipe Data JS", "semester-1/modul-08-variabel-tipe-data-js.md"],
+    ["9", "Operator & Konversi Algoritma", "semester-1/modul-09-operator-konversi.md"],
+    ["10", "Input dan Output", "semester-1/modul-10-input-output.md"],
+    ["11", "Struktur Percabangan JS", "semester-1/modul-11-percabangan-js.md"],
+    ["12", "Struktur Perulangan JS", "semester-1/modul-12-perulangan-js.md"],
+    ["13", "Fungsi di JavaScript", "semester-1/modul-13-fungsi-js.md"],
+    ["14", "Proyek Akhir Semester 1", "semester-1/modul-14-proyek-akhir-semester-1.md"]
+  ];
+
+  const sem2 = [
+    ["15", "Array di JavaScript", "semester-2/modul-15-array-js.md"],
+    ["16", "Objek di JavaScript", "semester-2/modul-16-objek-js.md"],
+    ["17", "Manipulasi DOM Dasar", "semester-2/modul-17-manipulasi-dom.md"],
+    ["18", "Form HTML + Validasi JavaScript", "semester-2/modul-18-form-validasi-js.md"],
+    ["19", "Proyek Mini 2 — To-Do List", "semester-2/modul-19-proyek-mini-2-todolist.md"],
+    ["20", "Pengenalan PHP", "semester-2/modul-20-pengenalan-php.md"],
+    ["21", "Variabel, Tipe Data, Operator PHP", "semester-2/modul-21-variabel-operator-php.md"],
+    ["22", "Struktur Percabangan PHP", "semester-2/modul-22-percabangan-php.md"],
+    ["23", "Struktur Perulangan PHP", "semester-2/modul-23-perulangan-php.md"],
+    ["24", "Array di PHP", "semester-2/modul-24-array-php.md"],
+    ["25", "Fungsi di PHP", "semester-2/modul-25-fungsi-php.md"],
+    ["26", "Menangani Form HTML dengan PHP", "semester-2/modul-26-form-handling-php.md"],
+    ["27", "Proyek Akhir Tahun", "semester-2/modul-27-proyek-akhir-tahun.md"],
+    ["28", "Presentasi Proyek & Refleksi", "semester-2/modul-28-presentasi-refleksi.md"]
+  ];
+
+  function renderGrid(containerId, items) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = items.map(function (item) {
+      const num = item[0], title = item[1], file = item[2];
+      return '<a class="card" href="viewer.html?file=' + encodeURIComponent(file) + '">' +
+             '<div class="num">Modul ' + num + '</div>' +
+             '<div class="title">' + title + '</div></a>';
+    }).join("");
+  }
+
+  renderGrid("sem1", sem1);
+  renderGrid("sem2", sem2);
+
+  fetch("00-roadmap.md")
+    .then(function (res) { return res.text(); })
+    .then(function (md) {
+      document.getElementById("roadmap").innerHTML = marked.parse(md);
+    })
+    .catch(function () {
+      document.getElementById("roadmap").innerHTML = "<p>Roadmap tidak dapat dimuat.</p>";
+    });
+</script>
+</body>
+</html>
