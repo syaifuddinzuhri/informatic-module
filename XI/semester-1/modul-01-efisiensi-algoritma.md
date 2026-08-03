@@ -26,7 +26,7 @@ Analogi: mencari nama teman di buku telepon.
 - **Cara 1 (tidak efisien):** buka dari halaman pertama, baca satu per satu sampai ketemu.
 - **Cara 2 (efisien):** karena buku telepon terurut alfabetis, buka bagian tengah, tentukan nama yang dicari ada di sebelum atau sesudahnya, ulangi pada bagian yang relevan saja.
 
-Cara 2 jauh lebih cepat terutama jika buku telepon punya ribuan halaman — inilah inti dari "efisiensi". Modul-modul berikutnya (Modul 2-5) akan mempelajari algoritma nyata yang menerapkan ide "cara efisien vs cara langsung" ini: rekursi, pencarian, dan pengurutan.
+Cara 2 jauh lebih cepat terutama jika buku telepon punya ribuan halaman — inilah inti dari "efisiensi". Modul-modul berikutnya akan mempelajari algoritma nyata yang menerapkan ide "cara efisien vs cara langsung" ini: rekursi (Modul 2) dan pencarian (Modul 3), sebelum masuk ke pengolahan data array secara lebih dalam (Modul 4-5).
 
 Penting ditekankan ke siswa: efisiensi **tidak selalu berarti tercepat dalam segala kondisi** — kadang algoritma sederhana sudah cukup baik untuk data kecil, dan algoritma yang lebih rumit baru terasa manfaatnya saat data sangat besar.
 
