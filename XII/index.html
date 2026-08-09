@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informatika Kelas XII</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="back" href="../index.html">&larr; Semua Kelas</a>
+    <h1>Informatika Kelas XII</h1>
+    <p class="tagline">Semester 1 — UI/UX Design dengan Figma: Dasar → Prinsip Desain → Prototype & Design System → Siap Development</p>
+  </header>
+
+  <article id="roadmap"><p class="checklist-note">Memuat roadmap…</p></article>
+
+  <h2>Semester 1 — Dasar Figma → UI/UX Siap Development</h2>
+  <div class="grid" id="sem1"></div>
+
+  <h2>Semester 2</h2>
+  <div class="grid">
+    <div class="card disabled">
+      <div class="num">Segera hadir</div>
+      <div class="title">Belum disusun</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const sem1 = [
+    ["1", "Pengantar UI/UX Design & Pengenalan Figma", "semester-1/modul-01-pengantar-uiux-figma.md"],
+    ["2", "Dasar Figma — Shapes, Teks & Layers", "semester-1/modul-02-dasar-figma-shapes-text-layers.md"],
+    ["3", "Frame, Alignment & Layout Dasar", "semester-1/modul-03-frame-alignment-layout.md"],
+    ["4", "Prinsip Desain — Warna, Tipografi & Grid", "semester-1/modul-04-prinsip-desain-warna-tipografi-grid.md"],
+    ["5", "Components, Variants & Auto Layout", "semester-1/modul-05-components-variants-auto-layout.md"],
+    ["6", "Proyek Mini 1 — Mendesain Halaman UI Sederhana", "semester-1/modul-06-proyek-mini-1-desain-ui-sederhana.md"],
+    ["7", "Wireframing & User Flow", "semester-1/modul-07-wireframing-user-flow.md"],
+    ["8", "Desain UI Lanjutan — Icon, Image & Asset", "semester-1/modul-08-desain-lanjutan-icon-image-asset.md"],
+    ["9", "Prototyping & Interaksi", "semester-1/modul-09-prototyping-interaksi.md"],
+    ["10", "Design System — Style Guide", "semester-1/modul-10-design-system-style-guide.md"],
+    ["11", "Proyek Mini 2 — Studi Kasus Desain Aplikasi/Website", "semester-1/modul-11-proyek-mini-2-studi-kasus-aplikasi.md"],
+    ["12", "Usability & Aksesibilitas dalam Desain", "semester-1/modul-12-usability-aksesibilitas.md"],
+    ["13", "Handoff untuk Developer", "semester-1/modul-13-handoff-developer.md"],
+    ["14", "Proyek Akhir — UI/UX Lengkap Siap Development", "semester-1/modul-14-proyek-akhir-uiux-siap-development.md"]
+  ];
+
+  function renderGrid(containerId, items) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = items.map(function (item) {
+      const num = item[0], title = item[1], file = item[2];
+      return '<a class="card" href="viewer.html?file=' + encodeURIComponent(file) + '">' +
+             '<div class="num">Modul ' + num + '</div>' +
+             '<div class="title">' + title + '</div></a>';
+    }).join("");
+  }
+
+  renderGrid("sem1", sem1);
+
+  fetch("00-roadmap.md")
+    .then(function (res) { return res.text(); })
+    .then(function (md) {
+      document.getElementById("roadmap").innerHTML = marked.parse(md);
+    })
+    .catch(function () {
+      document.getElementById("roadmap").innerHTML = "<p>Roadmap tidak dapat dimuat.</p>";
+    });
+</script>
+</body>
+</html>

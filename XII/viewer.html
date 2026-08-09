@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memuat modul… — Kelas XII</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="back" href="index.html">&larr; Kembali ke Kelas XII</a>
+  </header>
+  <article id="content"><p class="checklist-note">Memuat…</p></article>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const file = params.get("file");
+  const content = document.getElementById("content");
+
+  if (!file) {
+    content.innerHTML = "<p>Berkas modul tidak ditentukan.</p>";
+  } else {
+    fetch(file)
+      .then(function (res) {
+        if (!res.ok) throw new Error("Gagal memuat berkas: " + res.status);
+        return res.text();
+      })
+      .then(function (md) {
+        content.innerHTML = marked.parse(md);
+        const h1 = content.querySelector("h1");
+        if (h1) document.title = h1.textContent + " — Kelas XII";
+
+        content.querySelectorAll("pre code.language-mermaid").forEach(function (block) {
+          const div = document.createElement("div");
+          div.className = "mermaid";
+          div.textContent = block.textContent;
+          block.parentElement.replaceWith(div);
+        });
+
+        if (window.mermaid) {
+          const isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          mermaid.initialize({ startOnLoad: false, theme: isDark ? "dark" : "default" });
+          mermaid.run();
+        }
+      })
+      .catch(function (err) {
+        content.innerHTML = "<p>" + err.message + "</p>";
+      });
+  }
+</script>
+</body>
+</html>
